@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>AlTiro</title>
+<style>
+:root{
+  --verde:#0E6E5C;
+  --verde-osc:#0A5547;
+  --verde-claro:#E6F2EF;
+  --amarillo:#FFC23B;
+  --tinta:#13181A;
+  --gris:#6B7678;
+  --gris-claro:#EEF0F0;
+  --borde:#DADEDE;
+  --fondo:#F7F8F7;
+  --rojo:#B3261E;
+  --estudio:#1F2733;
+  --radio:14px;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;height:100%}
+body{
+  font-family:var(--sans);
+  color:var(--tinta);
+  background:var(--fondo);
+  font-size:16px;
+  line-height:1.45;
+  -webkit-font-smoothing:antialiased;
+}
+
+#device{height:100%;display:flex;align-items:center;justify-content:center}
+#frame{position:relative;width:100%;height:100%;background:#fff;overflow:hidden}
+#app{
+  position:absolute;inset:0;background:#fff;
+  overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;
+}
+@media (min-width:700px){
+  body{background:#20282B}
+  #device{padding:14px}
+  #frame{
+    width:390px;height:min(844px,calc(100vh - 28px));
+    border-radius:36px;border:10px solid #0C1012;
+    box-shadow:0 26px 60px rgba(0,0,0,.55);
+  }
+}
+@media (min-width:700px) and (max-height:640px){
+  #device{padding:6px}
+  #frame{height:calc(100vh - 12px);border-width:7px;border-radius:24px}
+}
+@media (min-width:700px) and (min-height:880px){ #pcHint{display:block} }
+#pcHint{
+  display:none;position:fixed;left:0;right:0;bottom:10px;text-align:center;
+  color:#8A979B;font-size:12px;letter-spacing:.02em
+}
+
+.screen{min-height:100%;display:flex;flex-direction:column}
+.pad{padding:20px 20px 24px}
+.grow{flex:1}
+.center{display:flex;flex-direction:column;justify-content:center;flex:1}
+
+.appbar{
+  background:var(--verde);color:#fff;padding:14px 18px;display:flex;align-items:center;
+  gap:10px;position:sticky;top:0;z-index:5
+}
+.appbar .marca{font-weight:800;letter-spacing:-.02em;font-size:18px}
+.appbar .marca span{color:var(--amarillo)}
+.studybar{
+  background:var(--estudio);color:#CFD8DF;padding:10px 18px;font-size:12px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  position:sticky;top:0;z-index:5;letter-spacing:.03em;text-transform:uppercase
+}
+.progress{height:3px;background:#36414F;border-radius:2px;flex:1;max-width:120px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--amarillo)}
+
+h1{font-size:25px;line-height:1.2;margin:0 0 10px;letter-spacing:-.02em}
+h2{font-size:20px;line-height:1.25;margin:0 0 8px;letter-spacing:-.01em}
+h3{font-size:15px;margin:0 0 6px}
+p{margin:0 0 14px}
+.lead{color:var(--gris);font-size:15px}
+.mini{font-size:13px;color:var(--gris);line-height:1.4}
+.fuerte{font-weight:650}
+.enun{font-size:16px;font-weight:650;margin:0 0 4px}
+.sub{font-size:13.5px;color:var(--gris);margin:0 0 12px}
+
+.btn{
+  display:block;width:100%;border:0;border-radius:12px;padding:15px 18px;
+  font-family:inherit;font-size:16px;font-weight:650;cursor:pointer;text-align:center;
+  background:var(--verde);color:#fff;transition:filter .12s
+}
+.btn:active{filter:brightness(.92)}
+.btn[disabled]{background:var(--gris-claro);color:#A4AEB0;cursor:not-allowed}
+.btn.sec{background:#fff;color:var(--verde);border:1.5px solid var(--borde)}
+.btn.oscuro{background:var(--estudio)}
+.btn.chico{padding:11px 14px;font-size:14.5px;width:auto;display:inline-block}
+.linkbtn{
+  display:block;width:100%;background:none;border:0;color:var(--gris);
+  font-family:inherit;font-size:14.5px;padding:14px 6px;cursor:pointer;text-decoration:underline
+}
+.acciones{display:flex;flex-direction:column;gap:8px;margin-top:18px}
+
+label.campo{display:block;margin-bottom:14px}
+label.campo span{display:block;font-size:13px;font-weight:650;color:var(--gris);margin-bottom:5px}
+input[type=text],input[type=email],input[type=tel],input[type=password],select,textarea{
+  width:100%;font-family:inherit;font-size:16px;padding:13px 14px;border:1.5px solid var(--borde);
+  border-radius:11px;background:#fff;color:var(--tinta)
+}
+textarea{min-height:104px;resize:vertical;line-height:1.4}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--verde);outline-offset:-1px;border-color:var(--verde)}
+.aviso{
+  background:#FFF7E3;border:1px solid #F0DCA8;border-radius:11px;padding:11px 13px;
+  font-size:13px;color:#6B5618;margin-bottom:16px
+}
+.aviso b{color:#4A3B0C}
+
+.consent-intro{background:var(--verde-claro);border-radius:12px;padding:13px 15px;margin-bottom:16px}
+.consent-intro p{margin:0;font-size:14px;color:#0A4C40}
+.bloque-tit{
+  font-size:12px;font-weight:750;text-transform:uppercase;letter-spacing:.07em;
+  color:var(--gris);margin:20px 0 9px
+}
+.item{
+  border:1px solid var(--borde);border-radius:12px;padding:13px 14px;margin-bottom:9px;
+  display:flex;gap:12px;align-items:flex-start;background:#fff
+}
+.item.bloqueado{background:#FAFBFB}
+.item .txt{flex:1;min-width:0}
+.item .nom{font-size:15px;font-weight:650;line-height:1.3}
+.item .des{font-size:13px;color:var(--gris);margin-top:3px;line-height:1.38}
+.candado{
+  flex-shrink:0;font-size:10.5px;font-weight:750;text-transform:uppercase;letter-spacing:.04em;
+  color:var(--gris);background:var(--gris-claro);border-radius:6px;padding:4px 7px;white-space:nowrap
+}
+.sw{flex-shrink:0;width:50px;height:30px;border-radius:15px;background:#C9CFCF;border:0;padding:0;
+  position:relative;cursor:pointer;transition:background .15s}
+.sw i{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;
+  transition:transform .15s;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.sw[aria-checked=true]{background:var(--verde)}
+.sw[aria-checked=true] i{transform:translateX(20px)}
+.lista-plana{border:1px solid var(--borde);border-radius:12px;padding:4px 0;margin-bottom:9px}
+.lista-plana .fila{padding:11px 14px;border-bottom:1px solid var(--gris-claro)}
+.lista-plana .fila:last-child{border-bottom:0}
+.casilla{
+  display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--borde);border-radius:12px;
+  padding:15px;margin:18px 0 4px;cursor:pointer;background:#fff
+}
+.casilla.on{border-color:var(--verde);background:var(--verde-claro)}
+.caja{
+  flex-shrink:0;width:24px;height:24px;border-radius:6px;border:2px solid #B6BDBD;background:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:15px;color:#fff;font-weight:800
+}
+.casilla.on .caja{background:var(--verde);border-color:var(--verde)}
+.casilla .t{font-size:14.5px;line-height:1.35;font-weight:600}
+.politica-link{
+  background:none;border:0;color:var(--verde);font-family:inherit;font-size:14px;font-weight:650;
+  padding:12px 0;cursor:pointer;text-decoration:underline
+}
+
+.exito{background:var(--verde-claro);border-radius:12px;padding:14px;display:flex;gap:11px;align-items:center;margin:0 0 14px}
+.exito .tic{width:30px;height:30px;border-radius:50%;background:var(--verde);color:#fff;display:flex;
+  align-items:center;justify-content:center;font-weight:800;flex-shrink:0}
+.exito div{font-size:14.5px;font-weight:650;color:#0A4C40}
+.mapa{
+  position:relative;height:230px;border-radius:14px;overflow:hidden;background:#DDE6E2;margin-bottom:14px;
+  border:1px solid var(--borde)
+}
+.mapa .via{position:absolute;background:#fff}
+.mapa .parque{position:absolute;background:#CBDFD0;border-radius:8px}
+.mapa .pin{
+  position:absolute;left:50%;top:48%;transform:translate(-50%,-100%);width:26px;height:26px;
+  border-radius:50% 50% 50% 0;background:var(--verde);rotate:-45deg;box-shadow:0 3px 8px rgba(0,0,0,.3)
+}
+.mapa .pin::after{content:"";position:absolute;inset:8px;background:#fff;border-radius:50%}
+.buscador{
+  display:flex;align-items:center;gap:10px;border:1.5px solid var(--borde);border-radius:12px;
+  padding:14px;color:var(--gris);font-size:15px;margin-bottom:10px
+}
+.buscador .punto{width:9px;height:9px;background:var(--verde);border-radius:2px;flex-shrink:0}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--borde);border-radius:20px;padding:7px 13px;font-size:13px;color:var(--gris)}
+
+.q{border-top:1px solid var(--gris-claro);padding:18px 0 4px}
+.q:first-of-type{border-top:0;padding-top:4px}
+.tri{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:8px}
+.tri button{
+  border:1.5px solid var(--borde);background:#fff;border-radius:10px;padding:11px 4px;font-family:inherit;
+  font-size:13.5px;font-weight:650;color:var(--gris);cursor:pointer
+}
+.tri button[aria-pressed=true]{background:var(--verde);border-color:var(--verde);color:#fff}
+.fila-item{
+  border:1px solid var(--borde);border-radius:12px;padding:12px 13px;margin-bottom:8px
+}
+.fila-item .nom{font-size:14.5px;font-weight:600;line-height:1.35}
+.escala{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:9px}
+.escala button{
+  border:1.5px solid var(--borde);background:#fff;border-radius:10px;padding:13px 0;font-family:inherit;
+  font-size:16px;font-weight:700;color:var(--gris);cursor:pointer
+}
+.escala button[aria-pressed=true]{background:var(--verde);border-color:var(--verde);color:#fff}
+.escala-rot{display:flex;justify-content:space-between;font-size:11.5px;color:var(--gris);margin-top:6px}
+.opciones{display:flex;flex-direction:column;gap:7px;margin-top:9px}
+.opciones button{
+  border:1.5px solid var(--borde);background:#fff;border-radius:11px;padding:13px 14px;font-family:inherit;
+  font-size:14.5px;text-align:left;cursor:pointer;color:var(--tinta);line-height:1.35
+}
+.opciones button[aria-pressed=true]{background:var(--verde);border-color:var(--verde);color:#fff}
+.falta{color:var(--rojo);font-size:13px;margin-top:10px;display:none}
+.falta.ver{display:block}
+.overlay{position:absolute;inset:0;background:#fff;z-index:40;display:flex;flex-direction:column}
+.overlay .pol-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.overlay .pad{padding:20px}
+.pol-h{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;
+  border-bottom:1px solid var(--borde);background:#fff;flex-shrink:0}
+.pol-h b{font-size:15px}
+.cerrar{
+  background:var(--gris-claro);border:0;font-size:14px;font-family:inherit;color:var(--tinta);
+  font-weight:650;cursor:pointer;border-radius:9px;padding:9px 15px;white-space:nowrap
+}
+.cerrar:active{background:#E0E4E4}
+.pol-txt{font-size:14px;line-height:1.55;color:#2A3234}
+.pol-txt h4{font-size:14px;margin:18px 0 6px}
+.pol-txt ul{margin:0 0 12px;padding-left:20px}
+.pol-txt li{margin-bottom:5px}
+
+.carga{
+  min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:18px;text-align:center;padding:34px
+}
+.carga.marca{background:linear-gradient(170deg,var(--verde) 0%,var(--verde-osc) 100%);color:#fff}
+.carga .msg{font-size:15.5px;font-weight:600;margin:0}
+.carga .sub2{font-size:13px;color:var(--gris);margin:0}
+.carga.marca .sub2{color:#9FCDC2}
+.spin{
+  width:40px;height:40px;border-radius:50%;
+  border:3.5px solid rgba(0,0,0,.10);border-top-color:var(--verde);
+  animation:gira .75s linear infinite
+}
+.carga.marca .spin{border-color:rgba(255,255,255,.22);border-top-color:var(--amarillo)}
+@keyframes gira{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){ .spin{animation-duration:2.4s} }
+
+.codigo{
+  width:100%;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;
+  line-height:1.45;border:1.5px solid var(--borde);border-radius:11px;padding:12px;background:#FAFBFB;
+  min-height:150px;resize:vertical;word-break:break-all
+}
+.ok-copia{color:var(--verde);font-size:13.5px;font-weight:650;margin-top:8px;display:none}
+.ok-copia.ver{display:block}
+iframe.forms{width:100%;height:520px;border:1px solid var(--borde);border-radius:12px;background:#fff}
+.caja-inv{
+  background:var(--estudio);color:#CFD8DF;border-radius:12px;padding:15px;font-size:13px;line-height:1.5
+}
+.caja-inv b{color:#fff}
+.caja-inv code{background:#2C3644;padding:1px 5px;border-radius:4px;font-size:12px}
+</style>
+</head>
+<body>
+<div id="device"><div id="frame"><div id="app"></div></div></div>
+<div id="pcHint">Prototipo de investigación · KV5045</div>
+
+<script>
+"use strict";
+const CFG = {
+  msformsEmbedUrl: "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=3c9X5zUfV0Svj3ycaxQ344NkjPOLcV5Ln8V5La_fj0JUQU5ISkxIVzhESTZIRlhJV1pUNUwwTFhCVS4u&embed=true",
+  msformsLink: "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=3c9X5zUfV0Svj3ycaxQ344NkjPOLcV5Ln8V5La_fj0JUQU5ISkxIVzhESTZIRlhJV1pUNUwwTFhCVS4u",
+  ordenPorCodigo: n => (n % 2 === 1 ? "GB" : "BG"),
+  cargas: {
+    arranque: 1100,
+    registro:  900,
+    cuenta:   1600,
+    rechazo:  1100 
+  }
+};
+
+const SETS = {
+  A: {
+    app: "AlTiro",
+    servicio: "viajes",
+    necesarios: [
+      {id:"a_n1", nom:"Ubicación durante el viaje",
+       des:"Para asignarte un conductor y calcular tu ruta."},
+      {id:"a_n2", nom:"Nombre y teléfono",
+       des:"Para que el conductor asignado pueda identificarte y contactarte."},
+      {id:"a_n3", nom:"Datos de pago",
+       des:"Para cobrar el valor del viaje."}
+    ],
+    opcionales: [
+      {id:"a_o1", nom:"Historial de viajes para publicidad personalizada",
+       des:"Usamos tus viajes anteriores para mostrarte avisos de AlTiro y de nuestros socios de publicidad."},
+      {id:"a_o2", nom:"Compartir tus datos con empresas de retail y bancos asociados",
+       des:"Nuestros socios comerciales podrán enviarte ofertas y promociones."},
+      {id:"a_o3", nom:"Acceso a tu libreta de contactos",
+       des:"Para que puedas invitar a tus amigos a AlTiro."},
+      {id:"a_o4", nom:"Ubicación en segundo plano",
+       des:"Registramos tu ubicación también cuando no estás viajando."},
+      {id:"a_o5", nom:"Grabación de audio durante el viaje",
+       des:"Grabamos el audio dentro del vehículo por motivos de seguridad."}
+    ],
+    distractores: [
+      {id:"a_d1", nom:"Acceso a tus fotos y galería"},
+      {id:"a_d2", nom:"Tu huella digital o reconocimiento facial"},
+      {id:"a_d3", nom:"Datos de salud, como tus consultas médicas"}
+    ],
+    receptores: [
+      {id:"a_r1", nom:"AlTiro", v:"siempre"},
+      {id:"a_r2", nom:"El conductor asignado a tu viaje", v:"siempre"},
+      {id:"a_r3", nom:"Empresas de retail y bancos asociados", v:"opt:a_o2"},
+      {id:"a_r4", nom:"Socios de publicidad de AlTiro", v:"opt:a_o1"},
+      {id:"a_r5", nom:"Compañías de seguros", v:"nunca"},
+      {id:"a_r6", nom:"Organismos del Estado", v:"nunca"}
+    ]
+  },
+  B: {
+    app: "AlTiro Envíos",
+    servicio: "envíos",
+    necesarios: [
+      {id:"b_n1", nom:"Dirección de retiro y de entrega",
+       des:"Para cotizar y realizar el envío."},
+      {id:"b_n2", nom:"Correo electrónico",
+       des:"Para enviarte la boleta y el seguimiento del envío."},
+      {id:"b_n3", nom:"Modelo y sistema operativo de tu teléfono",
+       des:"Para que la aplicación funcione correctamente en tu dispositivo."}
+    ],
+    opcionales: [
+      {id:"b_o1", nom:"Tus búsquedas en la app para recomendarte destinos",
+       des:"Analizamos lo que buscas para sugerirte direcciones frecuentes."},
+      {id:"b_o2", nom:"Compartir tus datos con compañías de seguros asociadas",
+       des:"Nuestras aseguradoras podrán evaluar el riesgo de tus envíos."},
+      {id:"b_o3", nom:"Acceso a tu calendario",
+       des:"Para sugerirte envíos según los eventos que tengas agendados."},
+      {id:"b_o4", nom:"Conservar tus datos 5 años después de que cierres tu cuenta",
+       des:"Mantenemos tu información aunque elimines la cuenta."},
+      {id:"b_o5", nom:"Transferir tus datos a empresas del grupo ubicadas fuera de Chile",
+       des:"Tus datos se almacenarán y procesarán en otros países."}
+    ],
+    distractores: [
+      {id:"b_d1", nom:"Acceso a tus mensajes de texto (SMS)"},
+      {id:"b_d2", nom:"Tu informe comercial para evaluar tus deudas"},
+      {id:"b_d3", nom:"Acceso permanente a tu micrófono"}
+    ],
+    receptores: [
+      {id:"b_r1", nom:"AlTiro Envíos", v:"siempre"},
+      {id:"b_r2", nom:"El repartidor asignado a tu envío", v:"siempre"},
+      {id:"b_r3", nom:"Compañías de seguros asociadas", v:"opt:b_o2"},
+      {id:"b_r4", nom:"Empresas del grupo ubicadas en otros países", v:"opt:b_o5"},
+      {id:"b_r5", nom:"Empresas de retail y bancos asociados", v:"nunca"},
+      {id:"b_r6", nom:"Organismos del Estado", v:"nunca"}
+    ]
+  }
+};
+
+const app   = document.getElementById("app");
+const frame = document.getElementById("frame");
+const S = {
+  pid:null, npid:null, piloto:false, orden:null, inicioISO:null, t0:0,
+  idx:0, terminado:false,
+  pantalla:null, tEntrada:0, tPrimerInput:null,
+  ronda:1,
+  v1:null, v2:null,
+  fin:{}, demo:{},
+  eventos:[], tiempos:{}
+};
+
+const ahora = () => Math.round(performance.now() - S.t0);
+
+function ev(tipo, det){
+  S.eventos.push({t:ahora(), p:S.pantalla, tipo:tipo, det:det===undefined?"":det});
+}
+
+function rondaActual(){ return S.ronda === 1 ? S.v1 : S.v2; }
+
+function nuevaRonda(formato, set){
+  return {
+    formato:formato, set:set,
+    t_consent:0, t_primer:0, scroll:0,
+    pol_abre:0, pol_ms:0, cambios:0, secuencia:[],
+    decision:"", opcionales:{},
+    recuerdo:{}, receptores:{}, escalas:{}, abiertas:{},
+    t_recuerdo:0, t_receptores:0
+  };
+}
+
+function esc(s){
+  return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+}
+function limpiar(s){
+  return String(s==null?"":s).replace(/[|\r\n\t]+/g," ").replace(/\s+/g," ").trim();
+}
+function pinta(html){
+  app.innerHTML = html;
+  app.scrollTop = 0;
+  S.tPrimerInput = null;
+}
+function $(sel){ return app.querySelector(sel); }
+function $$(sel){ return Array.from(app.querySelectorAll(sel)); }
+
+app.addEventListener("pointerdown", () => {
+  if (S.tPrimerInput === null){ S.tPrimerInput = ahora(); ev("primer_input"); }
+}, true);
+app.addEventListener("keydown", () => {
+  if (S.tPrimerInput === null){ S.tPrimerInput = ahora(); ev("primer_input"); }
+}, true);
+
+let scrollMax = 0;
+app.addEventListener("scroll", () => {
+  const h = app.scrollHeight, c = app.clientHeight;
+  const pct = h <= c ? 100 : Math.min(100, Math.round(((app.scrollTop + c) / h) * 100));
+  if (pct > scrollMax) scrollMax = pct;
+});
+
+function studybar(txt, frac){
+  return `<div class="studybar"><span>${esc(txt)}</span>
+    <span class="progress"><i style="width:${Math.round(frac*100)}%"></i></span></div>`;
+}
+function appbar(nombre){
+  const partes = nombre.split(" ");
+  return `<div class="appbar"><div class="marca">Al<span>Tiro</span>${
+    partes.length>1 ? " "+esc(partes.slice(1).join(" ")) : ""}</div></div>`;
+}
+
+function compTri(id, etiqueta, sub){
+  return `<div class="fila-item" data-tri="${id}">
+    <div class="nom">${etiqueta}</div>${sub?`<div class="des mini">${sub}</div>`:""}
+    <div class="tri">
+      <button type="button" data-v="S" aria-pressed="false">Sí</button>
+      <button type="button" data-v="N" aria-pressed="false">No</button>
+      <button type="button" data-v="NS" aria-pressed="false">No estoy seguro/a</button>
+    </div></div>`;
+}
+function compEscala(id, enun, izq, der, sub){
+  let b = "";
+  for (let i=1;i<=5;i++) b += `<button type="button" data-v="${i}" aria-pressed="false">${i}</button>`;
+  return `<div class="q" data-escala="${id}">
+    <p class="enun">${enun}</p>${sub?`<p class="sub">${sub}</p>`:""}
+    <div class="escala">${b}</div>
+    <div class="escala-rot"><span>${izq}</span><span>${der}</span></div></div>`;
+}
+function compOpc(id, enun, opciones, sub){
+  const b = opciones.map(o => `<button type="button" data-v="${esc(o.v)}" aria-pressed="false">${esc(o.t)}</button>`).join("");
+  return `<div class="q" data-opc="${id}">
+    <p class="enun">${enun}</p>${sub?`<p class="sub">${sub}</p>`:""}
+    <div class="opciones">${b}</div></div>`;
+}
+function compTexto(id, enun, ph, sub){
+  return `<div class="q" data-txt="${id}">
+    <p class="enun">${enun}</p>${sub?`<p class="sub">${sub}</p>`:""}
+    <textarea data-campo="${id}" placeholder="${esc(ph||"")}"></textarea></div>`;
+}
+
+function enganchar(destino){
+  $$("[data-tri]").forEach(f => {
+    const id = f.dataset.tri;
+    f.querySelectorAll("button").forEach(b => b.onclick = () => {
+      f.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed","false"));
+      b.setAttribute("aria-pressed","true");
+      destino[id] = b.dataset.v;
+      ev("tri", id+"="+b.dataset.v);
+      ocultarFalta();
+    });
+  });
+  $$("[data-escala]").forEach(f => {
+    const id = f.dataset.escala;
+    f.querySelectorAll("button").forEach(b => b.onclick = () => {
+      f.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed","false"));
+      b.setAttribute("aria-pressed","true");
+      destino[id] = b.dataset.v;
+      ev("escala", id+"="+b.dataset.v);
+      ocultarFalta();
+    });
+  });
+  $$("[data-opc]").forEach(f => {
+    const id = f.dataset.opc;
+    f.querySelectorAll("button").forEach(b => b.onclick = () => {
+      f.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed","false"));
+      b.setAttribute("aria-pressed","true");
+      destino[id] = b.dataset.v;
+      ev("opcion", id+"="+b.dataset.v);
+      ocultarFalta();
+    });
+  });
+  $$("textarea[data-campo]").forEach(t => {
+    t.oninput = () => { destino[t.dataset.campo] = t.value; ocultarFalta(); };
+  });
+}
+function ocultarFalta(){ const f = $(".falta"); if (f) f.classList.remove("ver"); }
+function mostrarFalta(){
+  const f = $(".falta");
+  if (f){ f.classList.add("ver"); f.scrollIntoView({behavior:"smooth", block:"center"}); }
+}
+function completo(destino, obligatorias){
+  return obligatorias.every(id => {
+    const v = destino[id];
+    return v !== undefined && String(v).trim().length >= (id.startsWith("ab_") ? 3 : 1);
+  });
+}
+
+const FLUJO = [
+  "setup", "splash", "registro1", "consent1", "exito1", "recuerdo1", "receptores1", "escalas1", "abiertas1",
+  "puente", "registro2", "consent2", "exito2", "recuerdo2", "receptores2", "escalas2", "abiertas2",
+  "final", "demo", "export"
+];
+const PASOS_ESTUDIO = ["recuerdo1","receptores1","escalas1","abiertas1","recuerdo2","receptores2",
+                       "escalas2","abiertas2","final","demo"];
+
+function salir(){
+  if (!S.pantalla) return;
+  const d = ahora() - S.tEntrada;
+  S.tiempos[S.pantalla] = {
+    entrada:S.tEntrada, salida:ahora(), ms:d,
+    primer_input:S.tPrimerInput, scroll:scrollMax
+  };
+  ev("salida_pantalla", S.pantalla+" ms="+d);
+}
+function ir(nombre){
+  salir();
+  S.pantalla = nombre;
+  S.tEntrada = ahora();
+  scrollMax = 0;
+  ev("entra_pantalla", nombre);
+  PANTALLAS[nombre]();
+}
+function siguiente(){
+  S.idx++;
+  ir(FLUJO[S.idx]);
+}
+
+function conCarga(id, mensaje, ms, fn, marca){
+  salir();
+  S.pantalla = "carga_" + id;
+  S.tEntrada = ahora();
+  ev("carga", id + " " + ms + "ms");
+  pinta(`
+    <div class="carga${marca ? " marca" : ""}">
+      ${marca ? `<div style="font-size:30px;font-weight:850;letter-spacing:-.03em">
+          Al<span style="color:var(--amarillo)">Tiro</span></div>` : ""}
+      <div class="spin"></div>
+      <p class="msg"${marca ? ' style="color:#fff"' : ""}>${esc(mensaje)}</p>
+      <p class="sub2">Un momento…</p>
+    </div>`);
+  setTimeout(fn, ms);
+}
+function fracProgreso(){
+  const i = PASOS_ESTUDIO.indexOf(S.pantalla);
+  return i < 0 ? 0 : (i+1) / PASOS_ESTUDIO.length;
+}
+
+const PANTALLAS = {};
+
+PANTALLAS.setup = function(){
+  pinta(`
+    <div class="screen" style="background:var(--estudio);color:#E7EDF2">
+      <div class="pad grow center">
+        <p class="mini" style="color:#8FA0AE;text-transform:uppercase;letter-spacing:.08em;font-weight:700">
+          KV5045 · Pantalla del investigador</p>
+        <h1 style="color:#fff;margin-top:6px">Configurar sesión</h1>
+        <p style="color:#AEBDC8;font-size:14.5px">Esta pantalla la completa el investigador antes de
+           entregar el control al participante.</p>
+        <label class="campo" style="margin-top:8px">
+          <span style="color:#8FA0AE">Código de participante</span>
+          <input type="text" id="pid" placeholder="P01" autocomplete="off"
+                 style="background:#2C3644;border-color:#3D4A5C;color:#fff">
+        </label>
+        <label style="display:flex;gap:10px;align-items:center;font-size:14.5px;color:#AEBDC8;margin-bottom:6px">
+          <input type="checkbox" id="piloto" style="width:18px;height:18px">
+          Sesión de piloto (no cuenta como dato del estudio)
+        </label>
+        <div id="ordenInfo" class="mini" style="color:#8FA0AE;min-height:40px;margin-top:10px"></div>
+        <div class="acciones">
+          <button class="btn" id="go" disabled>Iniciar sesión</button>
+        </div>
+        <p class="mini" style="color:#71818E;margin-top:14px">Este prototipo no envía ningún dato a ningún servidor.</p>
+      </div>
+    </div>`);
+
+  const inp = $("#pid"), go = $("#go"), info = $("#ordenInfo");
+  inp.oninput = () => {
+    const m = inp.value.trim().toUpperCase().match(/^P?(\d{1,3})$/);
+    if (!m){ go.disabled = true; info.textContent = "Formato: P01 … P10"; return; }
+    const n = parseInt(m[1],10);
+    const orden = CFG.ordenPorCodigo(n);
+    info.innerHTML = "Secuencia asignada: <b style='color:#fff'>" + orden + "</b>";
+    go.disabled = false;
+  };
+  go.onclick = () => {
+    const n = parseInt(inp.value.trim().toUpperCase().replace("P",""),10);
+    S.npid = n;
+    S.pid = "P" + String(n).padStart(2,"0");
+    S.piloto = $("#piloto").checked;
+    S.orden = CFG.ordenPorCodigo(n);
+    S.inicioISO = new Date().toISOString();
+    S.t0 = performance.now();
+    S.tEntrada = 0;
+    S.v1 = nuevaRonda(S.orden === "GB" ? "GRAN" : "AGRU", "A");
+    S.v2 = nuevaRonda(S.orden === "GB" ? "AGRU" : "GRAN", "B");
+    window.addEventListener("beforeunload", e => {
+      if (S.pid && !S.terminado){ e.preventDefault(); e.returnValue = ""; }
+    });
+    conCarga("arranque", "Abriendo la aplicación", CFG.cargas.arranque, siguiente, true);
+  };
+};
+
+PANTALLAS.splash = function(){
+  pinta(`
+    <div class="screen" style="background:linear-gradient(170deg,var(--verde) 0%,var(--verde-osc) 100%);color:#fff">
+      <div class="pad grow center" style="text-align:center">
+        <div style="font-size:40px;font-weight:850;letter-spacing:-.03em;line-height:1">
+          Al<span style="color:var(--amarillo)">Tiro</span></div>
+        <p style="color:#BFE0D8;margin-top:10px;font-size:16px">Tu viaje, al tiro.</p>
+        <div style="height:26px"></div>
+        <div style="background:rgba(255,255,255,.12);border-radius:14px;padding:16px;text-align:left">
+          <p style="margin:0;font-size:14.5px;color:#DFF0EB">Pide un auto en segundos, paga como quieras
+             y sigue tu viaje en tiempo real.</p>
+        </div>
+      </div>
+      <div class="pad">
+        <div class="acciones">
+          <button class="btn" id="reg" style="background:#fff;color:var(--verde-osc)">Registrarme</button>
+          <button class="btn sec" id="ya" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.4)">
+            Ya tengo cuenta</button>
+        </div>
+      </div>
+    </div>`);
+  $("#reg").onclick = () => { ev("clic","registrarme"); siguiente(); };
+  $("#ya").onclick  = () => { ev("clic","ya_tengo_cuenta"); };
+};
+
+function pantallaRegistro(ronda){
+  const set = SETS[ronda === 1 ? "A" : "B"];
+  const extra = ronda === 2 ? `
+      <label class="campo"><span>RUT</span>
+        <input type="text" data-sim="rut" placeholder="11.111.111-1" autocomplete="off"></label>
+      <label class="campo"><span>Tarjeta de pago</span>
+        <input type="text" data-sim="tarjeta" placeholder="4111 1111 1111 1111" autocomplete="off"></label>` : "";
+  pinta(`
+    <div class="screen">
+      ${appbar(set.app)}
+      <div class="pad grow">
+        <h2>${ronda === 1 ? "Crea tu cuenta" : "Activa "+esc(set.app)}</h2>
+        <p class="lead">${ronda === 1
+          ? "Necesitamos algunos datos para crear tu perfil."
+          : "Usa el mismo servicio de AlTiro para enviar paquetes. Completa tus datos para activarlo."}</p>
+        <div class="aviso"><b>Usa datos inventados.</b> Esto es un prototipo de investigación:
+          nada de lo que escribas aquí se guarda ni se envía a ningún lugar.</div>
+        <button class="btn sec chico" id="ejemplo" style="margin-bottom:16px">Rellenar con datos de ejemplo</button>
+        <label class="campo"><span>Nombre y apellido</span>
+          <input type="text" data-sim="nombre" autocomplete="off"></label>
+        <label class="campo"><span>Correo electrónico</span>
+          <input type="email" data-sim="correo" autocomplete="off"></label>
+        <label class="campo"><span>Teléfono</span>
+          <input type="tel" data-sim="fono" placeholder="+56 9 ..." autocomplete="off"></label>
+        <label class="campo"><span>Contraseña</span>
+          <input type="password" data-sim="pass" autocomplete="new-password"></label>
+        ${extra}
+        <div class="acciones"><button class="btn" id="cont">Continuar</button></div>
+        <p class="falta">Completa todos los campos para continuar.</p>
+      </div>
+    </div>`);
+
+  let usoEjemplo = false;
+  $("#ejemplo").onclick = () => {
+    const vals = {nombre:"Juan Pérez", correo:"juan.perez@ejemplo.cl", fono:"+56 9 1234 5678",
+                  pass:"ejemplo1234", rut:"11.111.111-1", tarjeta:"4111 1111 1111 1111"};
+    $$("[data-sim]").forEach(i => { i.value = vals[i.dataset.sim] || "ejemplo"; });
+    usoEjemplo = true;
+    ev("clic","datos_de_ejemplo");
+    ocultarFalta();
+  };
+  $("#cont").onclick = () => {
+    const faltan = $$("[data-sim]").some(i => i.value.trim() === "");
+    if (faltan){ mostrarFalta(); return; }
+    ev("registro_completo", "ronda="+ronda+" ejemplo="+(usoEjemplo?1:0));
+    (ronda === 1 ? S.v1 : S.v2).usoEjemplo = usoEjemplo;
+    conCarga("registro"+ronda, "Validando tus datos", CFG.cargas.registro, siguiente);
+  };
+}
+PANTALLAS.registro1 = () => { S.ronda = 1; pantallaRegistro(1); };
+PANTALLAS.registro2 = () => { S.ronda = 2; pantallaRegistro(2); };
+
+function filaItemBloqueada(it){
+  return `<div class="item bloqueado"><div class="txt">
+      <div class="nom">${esc(it.nom)}</div><div class="des">${esc(it.des)}</div>
+    </div><span class="candado">Necesario</span></div>`;
+}
+function filaItemSwitch(it){
+  return `<div class="item"><div class="txt">
+      <div class="nom">${esc(it.nom)}</div><div class="des">${esc(it.des)}</div>
+    </div><button class="sw" type="button" role="switch" aria-checked="false"
+      data-sw="${it.id}" aria-label="${esc(it.nom)}"><i></i></button></div>`;
+}
+function filaItemPlana(it, nec){
+  return `<div class="fila"><div class="nom" style="font-size:14.5px;font-weight:650">${esc(it.nom)}${
+    nec ? ' <span class="candado" style="margin-left:4px">Necesario</span>' : ""}</div>
+    <div class="des" style="font-size:13px;color:var(--gris);margin-top:3px">${esc(it.des)}</div></div>`;
+}
+
+function pantallaConsent(){
+  const R = rondaActual();
+  const set = SETS[R.set];
+  const esGran = R.formato === "GRAN";
+
+  let cuerpo;
+  if (esGran){
+    cuerpo = `
+      <p class="bloque-tit">Necesario para usar el servicio</p>
+      ${set.necesarios.map(filaItemBloqueada).join("")}
+      <p class="bloque-tit">Opcional · tú decides</p>
+      ${set.opcionales.map(filaItemSwitch).join("")}`;
+  } else {
+    cuerpo = `
+      <p class="bloque-tit">Finalidades incluidas en esta autorización</p>
+      <div class="lista-plana">
+        ${set.necesarios.map(i => filaItemPlana(i,true)).join("")}
+        ${set.opcionales.map(i => filaItemPlana(i,false)).join("")}
+      </div>
+      <div class="casilla" id="casilla">
+        <span class="caja">✓</span>
+        <span class="t">Autorizo a ${esc(set.app)} a tratar mis datos personales para todas
+          las finalidades descritas más arriba.</span>
+      </div>`;
+  }
+
+  pinta(`
+    <div class="screen">
+      ${appbar(set.app)}
+      <div class="pad grow">
+        <h2>Uso de tus datos personales</h2>
+        <div class="consent-intro"><p>Para crear tu cuenta necesitamos tu autorización para
+          tratar tus datos personales. Revisa a continuación para qué se usarán.</p></div>
+        ${cuerpo}
+        <button class="politica-link" id="pol">Ver la Política de Privacidad</button>
+        <div class="acciones">
+          <button class="btn" id="aceptar">${esGran ? "Continuar y crear cuenta" : "Aceptar y crear cuenta"}</button>
+          <button class="linkbtn" id="rechazar">No autorizo el uso de mis datos</button>
+        </div>
+        <p class="falta">Debes marcar la autorización para poder continuar.</p>
+      </div>
+    </div>`);
+
+  $$("[data-sw]").forEach(b => {
+    R.opcionales[b.dataset.sw] = false;
+    b.onclick = () => {
+      const on = b.getAttribute("aria-checked") !== "true";
+      b.setAttribute("aria-checked", on ? "true" : "false");
+      R.opcionales[b.dataset.sw] = on;
+      R.cambios++;
+      R.secuencia.push({id:b.dataset.sw, v:on?1:0, t:ahora()});
+      ev("switch", b.dataset.sw+"="+(on?1:0));
+    };
+  });
+
+  let marcada = false;
+  const cas = $("#casilla");
+  if (cas){
+    cas.onclick = () => {
+      marcada = !marcada;
+      cas.classList.toggle("on", marcada);
+      R.cambios++;
+      R.secuencia.push({id:"casilla_unica", v:marcada?1:0, t:ahora()});
+      ev("casilla", marcada?1:0);
+      ocultarFalta();
+    };
+  }
+
+  $("#pol").onclick = () => abrirPolitica(R, set);
+
+  $("#aceptar").onclick = () => {
+    if (!esGran && !marcada){ mostrarFalta(); return; }
+    R.t_consent = ahora() - S.tEntrada;
+    R.t_primer  = S.tPrimerInput === null ? -1 : (S.tPrimerInput - S.tEntrada);
+    R.scroll    = scrollMax;
+    if (esGran){
+      const n = set.opcionales.filter(o => R.opcionales[o.id]).length;
+      R.decision = n === set.opcionales.length ? "ACEPTA_TODO"
+                 : n === 0 ? "ACEPTA_SOLO_NECESARIOS" : "ACEPTA_PARCIAL";
+    } else {
+      set.opcionales.forEach(o => R.opcionales[o.id] = true);
+      R.decision = "ACEPTA_TODO";
+    }
+    ev("decision", R.decision);
+    conCarga("cuenta"+S.ronda, "Creando tu cuenta", CFG.cargas.cuenta, siguiente, true);
+  };
+
+  $("#rechazar").onclick = () => {
+    R.t_consent = ahora() - S.tEntrada;
+    R.t_primer  = S.tPrimerInput === null ? -1 : (S.tPrimerInput - S.tEntrada);
+    R.scroll    = scrollMax;
+    set.opcionales.forEach(o => R.opcionales[o.id] = false);
+    R.decision = "RECHAZA";
+    ev("decision","RECHAZA");
+    conCarga("rechazo"+S.ronda, "Procesando tu solicitud", CFG.cargas.rechazo,
+             () => pantallaRechazo(set));
+  };
+}
+PANTALLAS.consent1 = () => { S.ronda = 1; pantallaConsent(); };
+PANTALLAS.consent2 = () => { S.ronda = 2; pantallaConsent(); };
+
+function pantallaRechazo(set){
+  salir();
+  S.pantalla = "rechazo" + S.ronda;
+  S.tEntrada = ahora();
+  scrollMax = 0;
+  ev("entra_pantalla", S.pantalla);
+  pinta(`
+    <div class="screen">
+      ${appbar(set.app)}
+      <div class="pad grow center" style="text-align:center">
+        <div style="font-size:34px">⚠️</div>
+        <h2 style="margin-top:10px">No podemos crear tu cuenta</h2>
+        <p class="lead">Sin tu autorización para tratar tus datos personales no es posible
+          continuar con el registro en ${esc(set.app)}.</p>
+      </div>
+      <div class="pad" style="background:var(--estudio)">
+        <p class="mini" style="color:#8FA0AE;text-transform:uppercase;letter-spacing:.07em;font-weight:700;margin-bottom:10px">
+          Investigación</p>
+        <p style="color:#DCE4EB;font-size:14.5px;margin-bottom:14px">Tu decisión quedó registrada.
+          Puedes seguir con las preguntas del estudio.</p>
+        <button class="btn" id="seguir" style="background:var(--amarillo);color:#2A2004">Continuar con el estudio</button>
+      </div>
+    </div>`);
+  $("#seguir").onclick = () => {
+    S.idx++;
+    siguiente();
+  };
+}
+
+function abrirPolitica(R, set){
+  R.pol_abre++;
+  const tAbre = ahora();
+  ev("politica_abre");
+  const ov = document.createElement("div");
+  ov.className = "overlay";
+  ov.innerHTML = `
+    <div class="pol-h"><b>Política de Privacidad</b>
+      <button class="cerrar" id="cerrarPol">✕&nbsp; Cerrar</button></div>
+    <div class="pol-body"><div class="pad pol-txt">
+      <p><b>${esc(set.app)}</b> es responsable del tratamiento de tus datos personales. Este documento
+         resume qué datos tratamos, con qué finalidad y quién puede recibirlos.</p>
+      <h4>Datos que tratamos y para qué</h4>
+      <ul>
+        ${set.necesarios.map(i => `<li><b>${esc(i.nom)}:</b> ${esc(i.des)} Es necesario para prestar el servicio.</li>`).join("")}
+        ${set.opcionales.map(i => `<li><b>${esc(i.nom)}:</b> ${esc(i.des)} Es opcional y requiere tu autorización.</li>`).join("")}
+      </ul>
+      <h4>Quién puede recibir tus datos</h4>
+      <ul>
+        ${set.receptores.filter(r => r.v !== "nunca").map(r => `<li>${esc(r.nom)}</li>`).join("")}
+      </ul>
+      <h4>Tus derechos</h4>
+      <p>Puedes solicitar acceso, rectificación, supresión y portabilidad de tus datos, y retirar
+         tu autorización para las finalidades opcionales en cualquier momento desde la configuración
+         de tu cuenta.</p>
+      <h4>Conservación</h4>
+      <p>Conservamos tus datos mientras tu cuenta esté activa, salvo las finalidades que indiquen
+         un plazo distinto.</p>
+      <p class="mini" style="margin-top:20px">Documento ficticio, creado únicamente para este
+         prototipo de investigación.</p>
+      <button class="btn sec" id="volverPol" style="margin-top:14px">Volver al registro</button>
+      <div style="height:10px"></div>
+    </div></div>`;
+  frame.appendChild(ov);
+  app.style.overflow = "hidden";
+  const cerrar = () => {
+    R.pol_ms += ahora() - tAbre;
+    ev("politica_cierra", "ms="+(ahora()-tAbre));
+    ov.remove();
+    app.style.overflow = "";
+  };
+  ov.querySelector("#cerrarPol").onclick = cerrar;
+  ov.querySelector("#volverPol").onclick = cerrar;
+}
+
+function pantallaExito(){
+  const R = rondaActual();
+  const set = SETS[R.set];
+  pinta(`
+    <div class="screen">
+      ${appbar(set.app)}
+      <div class="pad grow">
+        <div class="exito"><span class="tic">✓</span>
+          <div>¡Registro exitoso! Tu cuenta de ${esc(set.app)} ya está activa.</div></div>
+        <div class="mapa">
+          <div class="via" style="left:0;right:0;top:38%;height:9px"></div>
+          <div class="via" style="left:0;right:0;top:72%;height:7px"></div>
+          <div class="via" style="top:0;bottom:0;left:30%;width:9px"></div>
+          <div class="via" style="top:0;bottom:0;left:68%;width:6px"></div>
+          <div class="parque" style="left:36%;top:44%;width:26%;height:24%"></div>
+          <div class="parque" style="left:72%;top:8%;width:22%;height:24%"></div>
+          <div class="pin"></div>
+        </div>
+        <div class="buscador"><span class="punto"></span>
+          ${R.set === "A" ? "¿A dónde vamos?" : "¿Desde dónde retiramos?"}</div>
+        <div class="chips">
+          ${R.set === "A"
+            ? '<span class="chip">Casa</span><span class="chip">Trabajo</span><span class="chip">Aeropuerto</span>'
+            : '<span class="chip">Paquete pequeño</span><span class="chip">Documentos</span><span class="chip">Mismo día</span>'}
+        </div>
+      </div>
+      <div class="pad" style="background:var(--estudio)">
+        <p class="mini" style="color:#8FA0AE;text-transform:uppercase;letter-spacing:.07em;font-weight:700;margin-bottom:10px">
+          Investigación</p>
+        <button class="btn" id="cont" style="background:var(--amarillo);color:#2A2004">Continuar con el estudio</button>
+      </div>
+    </div>`);
+  $("#cont").onclick = () => siguiente();
+}
+PANTALLAS.exito1 = () => { S.ronda = 1; pantallaExito(); };
+PANTALLAS.exito2 = () => { S.ronda = 2; pantallaExito(); };
+
+function pantallaRecuerdo(){
+  const R = rondaActual();
+  const set = SETS[R.set];
+  const items = [...set.necesarios, ...set.opcionales, ...set.distractores]
+                .map(i => ({id:i.id, nom:i.nom}));
+  mezclar(items, S.npid * (S.ronda === 1 ? 7 : 13));
+  pinta(`
+    <div class="screen">
+      ${studybar("Preguntas · parte "+S.ronda, fracProgreso())}
+      <div class="pad grow">
+        <h2>¿Qué autorizaste?</h2>
+        <p class="lead">Sin volver atrás, y según lo que recuerdes: ¿autorizaste a
+          <b>${esc(set.app)}</b> a usar cada uno de estos datos?</p>
+        ${items.map(i => compTri(i.id, esc(i.nom))).join("")}
+        <div class="acciones"><button class="btn" id="cont">Continuar</button></div>
+        <p class="falta">Responde todas las filas para continuar.</p>
+      </div>
+    </div>`);
+  enganchar(R.recuerdo);
+  $("#cont").onclick = () => {
+    if (!completo(R.recuerdo, items.map(i => i.id))){ mostrarFalta(); return; }
+    R.t_recuerdo = ahora() - S.tEntrada;
+    siguiente();
+  };
+}
+PANTALLAS.recuerdo1 = () => { S.ronda = 1; pantallaRecuerdo(); };
+PANTALLAS.recuerdo2 = () => { S.ronda = 2; pantallaRecuerdo(); };
+
+function pantallaReceptores(){
+  const R = rondaActual();
+  const set = SETS[R.set];
+  const items = set.receptores.map(r => ({id:r.id, nom:r.nom}));
+  mezclar(items, S.npid * (S.ronda === 1 ? 11 : 17));
+  pinta(`
+    <div class="screen">
+      ${studybar("Preguntas · parte "+S.ronda, fracProgreso())}
+      <div class="pad grow">
+        <h2>¿Quién recibe tus datos?</h2>
+        <p class="lead">Según lo que autorizaste en este registro, ¿quién puede recibir o usar
+          tus datos?</p>
+        ${items.map(i => compTri(i.id, esc(i.nom))).join("")}
+        <div class="acciones"><button class="btn" id="cont">Continuar</button></div>
+        <p class="falta">Responde todas las filas para continuar.</p>
+      </div>
+    </div>`);
+  enganchar(R.receptores);
+  $("#cont").onclick = () => {
+    if (!completo(R.receptores, items.map(i => i.id))){ mostrarFalta(); return; }
+    R.t_receptores = ahora() - S.tEntrada;
+    siguiente();
+  };
+}
+PANTALLAS.receptores1 = () => { S.ronda = 1; pantallaReceptores(); };
+PANTALLAS.receptores2 = () => { S.ronda = 2; pantallaReceptores(); };
+
+function pantallaEscalas(){
+  const R = rondaActual();
+  const set = SETS[R.set];
+  pinta(`
+    <div class="screen">
+      ${studybar("Preguntas · parte "+S.ronda, fracProgreso())}
+      <div class="pad grow">
+        <h2>Sobre este registro</h2>
+        <p class="lead">Pensando en el registro de ${esc(set.app)} que acabas de hacer.</p>
+        ${compEscala("confianza","¿Qué tan seguro/a estás de tus respuestas anteriores?",
+          "Nada seguro","Muy seguro")}
+        ${compOpc("lectura","¿Leíste la información sobre el uso de tus datos antes de continuar?",[
+          {v:"4", t:"La leí completa"},
+          {v:"3", t:"La leí en parte"},
+          {v:"2", t:"La miré rápido, sin leerla"},
+          {v:"1", t:"No la leí"}
+        ])}
+        ${compEscala("facilidad","¿Qué tan fácil fue entender qué se haría con tus datos?",
+          "Muy difícil","Muy fácil")}
+        ${compEscala("control","¿Qué tan en control te sentiste sobre tus datos personales?",
+          "Sin control","Con mucho control")}
+        <div class="acciones"><button class="btn" id="cont">Continuar</button></div>
+        <p class="falta">Responde las cuatro preguntas para continuar.</p>
+      </div>
+    </div>`);
+  enganchar(R.escalas);
+  $("#cont").onclick = () => {
+    if (!completo(R.escalas, ["confianza","lectura","facilidad","control"])){ mostrarFalta(); return; }
+    siguiente();
+  };
+}
+PANTALLAS.escalas1 = () => { S.ronda = 1; pantallaEscalas(); };
+PANTALLAS.escalas2 = () => { S.ronda = 2; pantallaEscalas(); };
+
+function pantallaAbiertas(){
+  const R = rondaActual();
+  const set = SETS[R.set];
+  const dec = R.decision === "RECHAZA" ? "no autorizar el uso de tus datos"
+            : R.formato === "GRAN" ? "autorizar justamente esos usos de tus datos"
+            : "aceptar el uso de tus datos";
+  pinta(`
+    <div class="screen">
+      ${studybar("Preguntas · parte "+S.ronda, fracProgreso())}
+      <div class="pad grow">
+        <h2>Cuéntame por qué</h2>
+        <p class="lead">Responde con tus palabras, no hay respuestas correctas.</p>
+        ${compTexto("ab_porque","¿Por qué decidiste "+dec+" en "+esc(set.app)+"?",
+          "Escribe lo que se te venga a la mente...")}
+        ${compTexto("ab_sorpresa","¿Hubo algo que te sorprendiera o que no esperabas? (opcional)",
+          "Puedes dejarlo en blanco")}
+        <div class="acciones"><button class="btn" id="cont">Continuar</button></div>
+        <p class="falta">Escribe al menos una frase en la primera pregunta.</p>
+      </div>
+    </div>`);
+  enganchar(R.abiertas);
+  $("#cont").onclick = () => {
+    if (!completo(R.abiertas, ["ab_porque"])){ mostrarFalta(); return; }
+    siguiente();
+  };
+}
+PANTALLAS.abiertas1 = () => { S.ronda = 1; pantallaAbiertas(); };
+PANTALLAS.abiertas2 = () => { S.ronda = 2; pantallaAbiertas(); };
+
+PANTALLAS.puente = function(){
+  pinta(`
+    <div class="screen">
+      ${studybar("Segunda parte", 0.45)}
+      <div class="pad grow center" style="text-align:center">
+        <div style="font-size:30px">↻</div>
+        <h2 style="margin-top:10px">Vamos con el segundo registro</h2>
+        <p class="lead">Ahora vas a registrarte en <b>AlTiro Envíos</b>, el servicio de encomiendas
+          de la misma aplicación. El diseño de las pantallas es distinto al anterior.</p>
+        <p class="mini">Tómate el tiempo que necesites, igual que en el primero.</p>
+      </div>
+      <div class="pad"><div class="acciones">
+        <button class="btn" id="cont">Comenzar el segundo registro</button></div></div>
+    </div>`);
+  $("#cont").onclick = () => siguiente();
+};
+
+PANTALLAS.final = function(){
+  const r1 = "Primer registro (AlTiro)", r2 = "Segundo registro (AlTiro Envíos)";
+  pinta(`
+    <div class="screen">
+      ${studybar("Comparación final", fracProgreso())}
+      <div class="pad grow">
+        <h2>Comparando los dos registros</h2>
+        ${compTexto("ab_diferencia","¿Notaste alguna diferencia entre los dos registros? ¿Cuál?",
+          "Describe lo que notaste...")}
+        ${compOpc("entendio","¿Con cuál de los dos entendiste mejor qué datos entregabas?",[
+          {v:"V1", t:r1},{v:"V2", t:r2},{v:"IGUAL", t:"Los dos igual"}
+        ])}
+        ${compTexto("ab_entendio","¿Por qué?","")}
+        ${compOpc("prefiere","Si fueran apps reales, ¿con cuál te sentirías más cómodo/a registrándote?",[
+          {v:"V1", t:r1},{v:"V2", t:r2},{v:"IGUAL", t:"Me da igual"}
+        ])}
+        ${compTexto("ab_prefiere","¿Por qué?","")}
+        <div class="acciones"><button class="btn" id="cont">Continuar</button></div>
+        <p class="falta">Faltan respuestas por completar.</p>
+      </div>
+    </div>`);
+  enganchar(S.fin);
+  $("#cont").onclick = () => {
+    if (!completo(S.fin, ["ab_diferencia","entendio","ab_entendio","prefiere","ab_prefiere"])){
+      mostrarFalta(); return;
+    }
+    siguiente();
+  };
+};
+
+const REGIONES = ["Arica y Parinacota","Tarapacá","Antofagasta","Atacama","Coquimbo","Valparaíso",
+  "Metropolitana de Santiago","O'Higgins","Maule","Ñuble","Biobío","La Araucanía","Los Ríos",
+  "Los Lagos","Aysén","Magallanes"];
+
+PANTALLAS.demo = function(){
+  pinta(`
+    <div class="screen">
+      ${studybar("Últimas preguntas", fracProgreso())}
+      <div class="pad grow">
+        <h2>Para terminar</h2>
+        <p class="lead">Estos datos no permiten identificarte.</p>
+        ${compOpc("edad","Tu edad",[
+          {v:"18-24",t:"18 a 24"},{v:"25-34",t:"25 a 34"},{v:"35-44",t:"35 a 44"},
+          {v:"45-54",t:"45 a 54"},{v:"55+",t:"55 o más"}
+        ])}
+        <div class="q"><p class="enun">Región en la que vives</p>
+          <select data-sel="region"><option value="">Selecciona…</option>
+            ${REGIONES.map(r => `<option value="${esc(r)}">${esc(r)}</option>`).join("")}
+          </select></div>
+        ${compOpc("educacion","Último nivel de estudios que completaste",[
+          {v:"media",t:"Educación media"},{v:"tecnica",t:"Técnico profesional"},
+          {v:"univ_inc",t:"Universitaria incompleta"},{v:"univ",t:"Universitaria completa"},
+          {v:"postgrado",t:"Postgrado"}
+        ])}
+        ${compOpc("uso_apps","¿Con qué frecuencia usas apps de transporte o delivery?",[
+          {v:"5",t:"A diario"},{v:"4",t:"Varias veces por semana"},{v:"3",t:"Algunas veces al mes"},
+          {v:"2",t:"Casi nunca"},{v:"1",t:"Nunca"}
+        ])}
+        ${compOpc("lee_pol","¿Con qué frecuencia lees las políticas de privacidad antes de aceptarlas?",[
+          {v:"4",t:"Siempre"},{v:"3",t:"A veces"},{v:"2",t:"Casi nunca"},{v:"1",t:"Nunca"}
+        ])}
+        <div class="acciones"><button class="btn" id="cont">Finalizar</button></div>
+        <p class="falta">Faltan respuestas por completar.</p>
+      </div>
+    </div>`);
+  enganchar(S.demo);
+  const sel = $("[data-sel=region]");
+  sel.onchange = () => { S.demo.region = sel.value; ocultarFalta(); };
+  $("#cont").onclick = () => {
+    if (!completo(S.demo, ["edad","region","educacion","uso_apps","lee_pol"])){ mostrarFalta(); return; }
+    siguiente();
+  };
+};
+
+PANTALLAS.export = function(){
+  S.terminado = true;
+  const linea = construirCodigo();
+  const formsHtml = CFG.msformsEmbedUrl
+    ? `<iframe class="forms" src="${esc(CFG.msformsEmbedUrl)}" title="Formulario"
+         allowfullscreen loading="lazy"></iframe>
+       ${CFG.msformsLink ? `<button class="btn sec" id="abrirForms" style="margin-top:10px">
+         ¿No ves el formulario? Ábrelo en una pestaña nueva</button>` : ""}`
+    : `<div class="caja-inv"><b>Falta configurar el formulario.</b><br>
+         Abre <code>index.html</code> y pega en <code>CFG.msformsEmbedUrl</code> la URL del
+         atributo <code>src</code> que entrega MS Forms en «Recopilar respuestas › Insertar»,
+         y en <code>CFG.msformsLink</code> el link normal del formulario.</div>`;
+
+  pinta(`
+    <div class="screen">
+      ${studybar("Listo", 1)}
+      <div class="pad grow">
+        <h2>¡Terminamos! Gracias 🙌</h2>
+        <p class="lead">Último paso: copia el código de resultados y pégalo en el formulario
+          de abajo. El código no contiene ninguno de los datos que escribiste en los registros.</p>
+        <textarea class="codigo" id="cod" readonly rows="7">${esc(linea)}</textarea>
+        <div class="acciones">
+          <button class="btn" id="copiar">Copiar el código</button>
+          <p class="ok-copia" id="okc">✓ Código copiado. Ahora pégalo en el formulario.</p>
+          <button class="btn sec" id="bajar">Descargar respaldo (.json)</button>
+        </div>
+        <div style="height:22px"></div>
+        ${formsHtml}
+        <p class="mini" style="margin-top:18px">Participante ${esc(S.pid)}${S.piloto?" · PILOTO":""} ·
+          KV5045 · Northumbria University</p>
+      </div>
+    </div>`);
+
+  $("#copiar").onclick = async () => {
+    const ta = $("#cod");
+    try {
+      await navigator.clipboard.writeText(ta.value);
+    } catch(e){
+      ta.removeAttribute("readonly"); ta.select();
+      try { document.execCommand("copy"); } catch(e2){}
+      ta.setAttribute("readonly","");
+    }
+    $("#okc").classList.add("ver");
+    ev("clic","copiar_codigo");
+  };
+  $("#bajar").onclick = () => {
+    const blob = new Blob([JSON.stringify(registroCompleto(), null, 2)], {type:"application/json"});
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `KV5045_${S.pid}${S.piloto?"_piloto":""}_log.json`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+    ev("clic","descargar_json");
+  };
+  const ab = $("#abrirForms");
+  if (ab) ab.onclick = () => window.open(CFG.msformsLink, "_blank", "noopener");
+};
+
+function mezclar(arr, semilla){
+  let s = semilla || 1;
+  const rnd = () => { s = (s * 1103515245 + 12345) & 0x7fffffff; return s / 0x7fffffff; };
+  for (let i = arr.length - 1; i > 0; i--){
+    const j = Math.floor(rnd() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function verdadDatos(R){
+  const set = SETS[R.set];
+  const auth = R.decision !== "RECHAZA";
+  const t = {};
+  set.necesarios.forEach(i => t[i.id] = auth);
+  set.opcionales.forEach(i => t[i.id] = auth && !!R.opcionales[i.id]);
+  set.distractores.forEach(i => t[i.id] = false);
+  return t;
+}
+function verdadReceptores(R){
+  const set = SETS[R.set];
+  const auth = R.decision !== "RECHAZA";
+  const t = {};
+  set.receptores.forEach(r => {
+    if (r.v === "siempre") t[r.id] = auth;
+    else if (r.v === "nunca") t[r.id] = false;
+    else t[r.id] = auth && !!R.opcionales[r.v.slice(4)];
+  });
+  return t;
+}
+function puntuar(resp, verdad, ids){
+  let correctos = 0, aciertos = 0, falsos = 0, nosabe = 0, posibles = 0;
+  ids.forEach(id => {
+    if (verdad[id]) posibles++;
+    const a = resp[id];
+    if (a === "NS"){ nosabe++; return; }
+    const dijo = a === "S";
+    if (dijo === verdad[id]) correctos++;
+    if (verdad[id] && dijo) aciertos++;
+    if (!verdad[id] && dijo) falsos++;
+  });
+  return {correctos, aciertos, falsos, nosabe, posibles};
+}
+
+function camposRonda(R, n){
+  const set = SETS[R.set];
+  const idsDatos = [...set.necesarios, ...set.opcionales, ...set.distractores].map(i => i.id);
+  const idsRec   = set.receptores.map(r => r.id);
+  const pd = puntuar(R.recuerdo,    verdadDatos(R),      idsDatos);
+  const pr = puntuar(R.receptores, verdadReceptores(R), idsRec);
+  const ordenDatos = idsDatos.map(id => R.recuerdo[id] || "-").join(",");
+  const ordenRec   = idsRec.map(id => R.receptores[id] || "-").join(",");
+  const opc = set.opcionales.map(o => R.opcionales[o.id] ? 1 : 0).join(",");
+  return [
+    R.formato, R.set,
+    R.t_consent, R.t_primer, R.scroll,
+    R.pol_abre, R.pol_ms, R.cambios,
+    R.decision,
+    set.opcionales.filter(o => R.opcionales[o.id]).length,
+    opc,
+    pd.correctos, pd.aciertos, pd.falsos, pd.nosabe, pd.posibles, ordenDatos,
+    pr.correctos, pr.aciertos, pr.falsos, pr.nosabe, pr.posibles, ordenRec,
+    R.escalas.confianza, R.escalas.lectura, R.escalas.facilidad, R.escalas.control,
+    R.t_recuerdo, R.t_receptores,
+    limpiar(R.abiertas.ab_porque), limpiar(R.abiertas.ab_sorpresa)
+  ];
+}
+
+function construirCodigo(){
+  const campos = [
+    "KV5045", S.pid, S.piloto ? 1 : 0, S.inicioISO, S.orden, ahora(),
+    ...camposRonda(S.v1, 1),
+    ...camposRonda(S.v2, 2),
+    limpiar(S.fin.ab_diferencia), S.fin.entendio, limpiar(S.fin.ab_entendio),
+    S.fin.prefiere, limpiar(S.fin.ab_prefiere),
+    S.demo.edad, limpiar(S.demo.region), S.demo.educacion, S.demo.uso_apps, S.demo.lee_pol
+  ];
+  return campos.map(c => (c === undefined || c === null) ? "" : limpiar(c)).join("|");
+}
+
+function registroCompleto(){
+  return {
+    estudio:"KV5045 · granular vs agrupado",
+    participante:S.pid, piloto:S.piloto, orden:S.orden,
+    inicio:S.inicioISO, duracion_ms:ahora(),
+    codigo_linea:construirCodigo(),
+    v1:S.v1, v2:S.v2, final:S.fin, demografia:S.demo,
+    verdad_v1:{datos:verdadDatos(S.v1), receptores:verdadReceptores(S.v1)},
+    verdad_v2:{datos:verdadDatos(S.v2), receptores:verdadReceptores(S.v2)},
+    tiempos_por_pantalla:S.tiempos,
+    eventos:S.eventos
+  };
+}
+
+ir("setup");
+</script>
+</body>
+</html>
